@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Benchmark Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Face Recognition Benchmark Tool</h1>
+            <p class="subtitle">Edge-AI Attendance Systems — Model Comparison</p>
+        </header>
+
+        <div class="card upload-section">
+            <div class="upload-group">
+                <div class="upload-item">
+                    <label for="reference_image">Reference Image</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="reference_image" accept="image/*">
+                        <div class="file-preview" id="ref-preview">
+                            <span class="placeholder">No image selected</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="upload-item">
+                    <label for="test_image">Test Image</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="test_image" accept="image/*">
+                        <div class="file-preview" id="test-preview">
+                            <span class="placeholder">No image selected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card model-section">
+            <h2>Select Model</h2>
+            <div class="model-options">
+                <label class="model-option">
+                    <input type="radio" name="model" value="mobilefacenet" checked>
+                    <span class="model-card">
+                        <span class="model-name">MobileFaceNet</span>
+                        <span class="model-desc">Best for Raspberry Pi 4</span>
+                    </span>
+                </label>
+                <label class="model-option">
+                    <input type="radio" name="model" value="facenet">
+                    <span class="model-card">
+                        <span class="model-name">FaceNet</span>
+                        <span class="model-desc">Google's model</span>
+                    </span>
+                </label>
+                <label class="model-option">
+                    <input type="radio" name="model" value="arcface">
+                    <span class="model-card">
+                        <span class="model-name">ArcFace</span>
+                        <span class="model-desc">High accuracy</span>
+                    </span>
+                </label>
+            </div>
+            <button id="run-benchmark" class="btn-primary">Run Benchmark</button>
+        </div>
+
+        <div class="card results-section" id="results-card" style="display: none;">
+            <h2>Results</h2>
+            <div class="results-grid" id="results-content"></div>
+        </div>
+
+        <div class="card error-section" id="error-card" style="display: none;">
+            <h2>Error</h2>
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

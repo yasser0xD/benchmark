@@ -1,0 +1,71 @@
+# ============================
+# Python
+# ============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================
+# ML Models (large binary files)
+# Use Git LFS or download separately
+# ============================
+models/*.onnx
+models/*.tflite
+models/*.pt
+models/*.h5
+models/*.pb
+
+# ============================
+# Uploads / User Data
+# ============================
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================
+# Environment & Secrets
+# ============================
+.env
+.env.local
+.env.*.local
+config.local.py
+secret_key.txt
+license.key
+
+# ============================
+# IDE / Editor
+# ============================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ============================
+# OS
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================
+# Logs
+# ============================
+*.log
+logs/

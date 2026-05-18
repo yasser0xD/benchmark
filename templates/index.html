@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Face Recognition Benchmark</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Face Recognition Benchmark</h1>
+
+    <div class="section">
+        <label>Reference Image: <input type="file" id="ref" accept="image/*"></label>
+        <label>Test Image: <input type="file" id="test" accept="image/*"></label>
+    </div>
+
+    <div class="section">
+        <label><input type="radio" name="model" value="mobilefacenet" checked> MobileFaceNet</label>
+        <label><input type="radio" name="model" value="facenet"> FaceNet</label>
+        <label><input type="radio" name="model" value="arcface"> ArcFace</label>
+    </div>
+
+    <button id="run">Run Benchmark</button>
+
+    <div id="results"></div>
+    <div id="error"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
